@@ -1,0 +1,9 @@
+template_types:
+    - name: WebSite
+    - name: Logo
+    - name: Bot
+    - name: Youtube banner
+    - name: Post dizayn
+    - name: Figma
+    - name: Android/iOS app
+    - name: Insta/Tg kanal

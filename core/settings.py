@@ -35,7 +35,7 @@ DEBUG: bool = config(option="DEBUG", default=False, cast=bool)
 if DEBUG:
     ALLOWED_HOSTS = ['*']
 else:
-    ALLOWED_HOSTS = ["ShablonUZ"]
+    ALLOWED_HOSTS = ["shablon-uz-mu.vercel.app"]
 
 # Rest Framework
 
@@ -169,6 +169,7 @@ CORS_ALLOW_HEADERS = [
     "accept",
     "origin",
     "x-csrftoken",
+    "access-control-allow-origin"
 ]
 
 # Internationalization

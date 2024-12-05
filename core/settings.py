@@ -183,6 +183,11 @@ USE_I18N = True
 
 USE_TZ = True
 
+# VERCEL BLOB
+
+BLOB_READ_WRITE_TOKEN: str = config(option="BLOB_READ_WRITE_TOKEN", default="", cast=str)
+VERCEL_BLOB_URL: str = "https://blob.vercel-storage.com"
+
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
@@ -194,7 +199,16 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Media files
 
-MEDIA_URL = "media/"
+STORAGES = {
+    "default": {
+        "BACKEND": "core.storages.VercelBlobStorage"
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    }
+}
+
+MEDIA_URL = VERCEL_BLOB_URL + "/items/"
 
 MEDIA_ROOT = BASE_DIR / "media"
 # Default primary key field type

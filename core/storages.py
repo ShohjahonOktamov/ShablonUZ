@@ -19,7 +19,6 @@ class VercelBlobStorage(Storage):
 
     def _save(self, name: str, content: InMemoryUploadedFile) -> str | None:
         file_bytes: bytes = content.read()
-        print(name, type(file_bytes), )
 
         headers: dict[str, str] = {
             "access": "public",
@@ -27,8 +26,8 @@ class VercelBlobStorage(Storage):
             "x-content-type": mimetypes.guess_type(url=name, strict=False)[0],
             "x-content-length": str(len(file_bytes))
         }
-        print(headers)
-        response: "Response" = requests.put(url=self.blob_url + name, headers=headers, data=file_bytes).json()
+
+        response: "Response" = requests.put(url=self.blob_url + name, headers=headers, data=file_bytes)
 
         if response.status_code == 200:
             return response.json()["url"]

@@ -33,7 +33,7 @@ class Template(Model):
     name = CharField(max_length=64, verbose_name="Template Name")
     description = TextField(verbose_name="Template Description")
     price = PositiveSmallIntegerField(verbose_name="Template Price")
-    preview = ImageField(upload_to="templates/")
+    preview = ImageField(upload_to="templates/", max_length=255, verbose_name="Template Preview Image")
     created_at = DateTimeField(auto_now_add=True, verbose_name="Template Creation Time")
     updated_at = DateTimeField(auto_now=True, verbose_name="Template Last Update Time")
 

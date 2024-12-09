@@ -40,7 +40,7 @@ else:
 # Rest Framework
 
 REST_FRAMEWORK = {
-    # "DEFAULT_AUTHENTICATION_CLASSES": ["user.backends.CustomJWTAuthentication"],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["user.backends.CustomJWTAuthentication"],
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.AllowAny",
@@ -211,7 +211,34 @@ STORAGES = {
 MEDIA_URL = VERCEL_BLOB_URL + "/items/"
 
 MEDIA_ROOT = BASE_DIR / "media"
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+PHONENUMBER_DEFAULT_REGION: str = "UZ"
+
+# redis setup
+
+REDIS_HOST: str = config("REDIS_HOST", default="localhost", cast=str)
+REDIS_PORT: str = config("REDIS_PORT", default=6379, cast=int)
+REDIS_DB: str = config("REDIS_DB", default=0, cast=int)
+
+# REDIS_URL: str = f"redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}"
+REDIS_URL: str = (
+    "redis://default:jLuDydo0E60SkKLiDbkiceFqtyfuGCHd@redis-12839.c1.ap-southeast-1-1.ec2.redns.redis-cloud.com:12839"
+)
+
+CACHES: dict[str, dict[str, str | dict[str, str]]] = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": REDIS_URL,
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient"
+        }
+    }
+}
+
+SESSION_ENGINE: str = "django.contrib.sessions.backends.cache"
+SESSION_CACHE_ALIAS: str = "default"

@@ -42,7 +42,7 @@ class CustomUser(AbstractBaseUser):
 
     objects: CustomUserManager = CustomUserManager()
 
-    # USERNAME_FIELD: str = "username"
+    USERNAME_FIELD: str = "id"
     REQUIRED_FIELDS: tuple[str, str] = "first_name"
 
     @property

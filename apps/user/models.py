@@ -17,7 +17,10 @@ class CustomUserManager(BaseUserManager):
 
         user: AbstractBaseUser = self.model(phone_number=phone_number, **extra_fields)
 
-        user.set_password(raw_password=password)
+        if password:
+            user.set_password(raw_password=password)
+        else:
+            raise ValueError("The Password must be provided")
 
         user.save(using=self._db)
         return user
@@ -33,7 +36,7 @@ class CustomUser(AbstractBaseUser):
     first_name = CharField(max_length=30, null=True, verbose_name="First Name")
     last_name = CharField(max_length=30, null=True, verbose_name="Last Name")
     phone_number = PhoneNumberField(region="UZ", verbose_name="Phone Number")
-    password = CharField(max_length=128, validators=[validate_password], verbose_name="Password")
+    # password = CharField(max_length=128, validators=[validate_password], verbose_name="Password")
     is_active = BooleanField(default=False, verbose_name="Is Active")
     is_verified = BooleanField(default=False, verbose_name="Is Verified")
     # is_complete = BooleanField(default=False, verbose_name="Is Completed")
@@ -44,6 +47,11 @@ class CustomUser(AbstractBaseUser):
 
     USERNAME_FIELD: str = "id"
     REQUIRED_FIELDS: tuple[str, str] = "first_name"
+
+    def save(self, *args, **kwargs) -> None:
+        if self.password:
+            validate_password(password=self.password)
+        super().save(*args, **kwargs)
 
     @property
     def full_name(self) -> str:

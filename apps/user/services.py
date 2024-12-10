@@ -128,4 +128,4 @@ class OTPService:
         stored_hash: bytes = redis_conn.get(name=f"{phone_number}:otp")
 
         if not check_password(password=f"{otp_secret}:{otp_code}", encoded=stored_hash.decode()):
-            raise OTPException(detail="Incorrect otp_code.")
+            raise OTPException("Incorrect otp_code.")

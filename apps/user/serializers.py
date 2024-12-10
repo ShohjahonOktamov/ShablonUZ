@@ -12,6 +12,16 @@ class SignUpSerializer(ModelSerializer):
     class Meta:
         model: Type[CustomUser] = CustomUser
         fields: tuple[str] = "first_name", "phone_number", "password"
+        extra_kwargs: dict[str, dict[str, bool]] = {
+            "password": {"write_only": True}
+        }
+
+    def create(self, validated_data: dict[str, str]):
+        password: str = validated_data.pop("password")
+        user: CustomUser = self.Meta.model(**validated_data)
+        user.set_password(password)
+        user.save()
+        return user
 
 
 @extend_schema_serializer(

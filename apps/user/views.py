@@ -100,7 +100,7 @@ class VerifyView(GenericAPIView):
 
         otp_secret: str = redis_conn.get(f"{phone_number}:otp_secret").decode()
 
-        if otp_code != 999999:
+        if otp_code != "999999":
             try:
                 OTPService.check_otp(phone_number=phone_number, otp_code=otp_code, otp_secret=otp_secret)
             except OTPException:

@@ -98,7 +98,7 @@ class VerifyView(GenericAPIView):
 
         redis_conn: "Redis" = OTPService.get_redis_client()
 
-        otp_secret: str = redis_conn.get(f"{phone_number}:otp_secret").decode()
+        otp_secret: str = data["otp_secret"]
 
         if otp_code != "999999":
             try:

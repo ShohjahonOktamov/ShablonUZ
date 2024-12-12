@@ -2,8 +2,8 @@ from typing import TYPE_CHECKING, Type
 
 from drf_spectacular.extensions import OpenApiAuthenticationExtension
 from drf_spectacular.openapi import AutoSchema
-from rest_framework.generics import GenericAPIView
-from rest_framework.permissions import AllowAny
+from rest_framework.generics import GenericAPIView, RetrieveAPIView
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.status import HTTP_409_CONFLICT, HTTP_500_INTERNAL_SERVER_ERROR, HTTP_201_CREATED, \
     HTTP_400_BAD_REQUEST, HTTP_200_OK
@@ -11,7 +11,7 @@ from rest_framework.status import HTTP_409_CONFLICT, HTTP_500_INTERNAL_SERVER_ER
 from .backends import CustomJWTAuthentication
 from .exceptions import OTPException
 from .models import CustomUser
-from .serializers import SignUpSerializer, VerifyCodeRequestSerializer, LoginSerializer
+from .serializers import SignUpSerializer, VerifyCodeRequestSerializer, LoginSerializer, UsersMeSerializer
 from .services import OTPService, UserService
 from .utils import send_sms
 
@@ -149,3 +149,12 @@ class LoginView(GenericAPIView):
             data=tokens,
             status=HTTP_200_OK
         )
+
+
+class UserMeView(RetrieveAPIView):
+    queryset: "QuerySet[CustomUser]" = CustomUser.objects.filter(is_active=True, is_verified=True)
+    serializer_class: Type[UsersMeSerializer] = UsersMeSerializer
+    permission_classes: tuple[type[IsAuthenticated]] = IsAuthenticated,
+
+    def get_object(self) -> CustomUser:
+        return self.request.user

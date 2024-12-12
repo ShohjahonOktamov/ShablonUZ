@@ -94,3 +94,12 @@ class VerifyCodeRequestSerializer(Serializer):
 class LoginSerializer(Serializer):
     phone_number = PhoneNumberField(region="UZ", required=True)
     password = CharField(write_only=True, required=True)
+
+
+class UsersMeSerializer(ModelSerializer):
+    class Meta:
+        model: Type[CustomUser] = CustomUser
+        fields: tuple[
+            str] = "id", "first_name", "last_name", "phone_number", "created_at", "updated_at"
+
+    

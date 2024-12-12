@@ -1,7 +1,13 @@
 from django.contrib import admin
+
 from .models import CustomUser
+
 
 # Register your models here.
 
 
-admin.site.register(CustomUser)
+class CustomUserAdmin(admin.ModelAdmin):
+    readonly_fields: tuple[id] = "id",
+
+
+admin.site.register(CustomUser, CustomUserAdmin)

@@ -3,6 +3,7 @@ from typing import Any
 
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
 from django.db.models import CharField, DateField, \
     BooleanField
 from phonenumber_field.modelfields import PhoneNumberField
@@ -45,10 +46,15 @@ class CustomUser(AbstractBaseUser):
 
     objects: CustomUserManager = CustomUserManager()
 
-    USERNAME_FIELD: str = "id"
+    USERNAME_FIELD: str = "phone_number"
     REQUIRED_FIELDS: tuple[str, str] = "first_name"
 
+    def clean(self) -> None:
+        if CustomUser.objects.filter(phone_number=self.phone_number, is_verified=True).exclude(pk=self.pk).exists():
+            raise ValidationError(message="User with such phone number already exists.")
+
     def save(self, *args, **kwargs) -> None:
+        self.clean()
         if self.password:
             validate_password(password=self.password)
         super().save(*args, **kwargs)

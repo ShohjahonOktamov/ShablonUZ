@@ -1,7 +1,9 @@
-from django.db.models import Model, CharField, TextField, BooleanField, ImageField, PositiveSmallIntegerField, \
-    DateTimeField, \
-    ForeignKey, \
-    DO_NOTHING
+from django.db.models import (
+    Model,
+    CharField, TextField, BooleanField, ImageField, PositiveSmallIntegerField, DateTimeField,
+    ForeignKey, DO_NOTHING, CASCADE
+)
+
 from user.models import CustomUser
 
 
@@ -29,7 +31,7 @@ class Template(Model):
         ordering: tuple[str] = "created_at",
 
     type = ForeignKey(to=TemplateType, to_field="name", verbose_name="Template Type", on_delete=DO_NOTHING)
-    owner = ForeignKey(to=CustomUser, verbose_name="Template Owner", on_delete=DO_NOTHING)
+    owner = ForeignKey(to=CustomUser, verbose_name="Template Owner", on_delete=CASCADE)
     name = CharField(max_length=64, verbose_name="Template Name")
     description = TextField(verbose_name="Template Description")
     price = PositiveSmallIntegerField(verbose_name="Template Price")

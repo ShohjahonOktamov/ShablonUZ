@@ -2,6 +2,7 @@ from typing import TYPE_CHECKING, Type
 
 from drf_spectacular.extensions import OpenApiAuthenticationExtension
 from drf_spectacular.openapi import AutoSchema
+from drf_spectacular.utils import extend_schema
 from rest_framework.generics import GenericAPIView, RetrieveAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -33,6 +34,7 @@ class MyAuthenticationScheme(OpenApiAuthenticationExtension):
         }
 
 
+@extend_schema(tags=["Users and Auth Management API"], summary="Sign Up", operation_id="1_create_user")
 class SignUpView(GenericAPIView):
     serializer_class: Type[SignUpSerializer] = SignUpSerializer
     permission_classes: tuple[type[AllowAny]] = AllowAny,
@@ -81,6 +83,7 @@ class SignUpView(GenericAPIView):
         )
 
 
+@extend_schema(tags=["Users and Auth Management API"], summary="Verify User", operation_id="2_verify_user")
 class VerifyView(GenericAPIView):
     serializer_class: Type[VerifyCodeRequestSerializer] = VerifyCodeRequestSerializer
     permission_classes: tuple[type[AllowAny]] = AllowAny,
@@ -127,6 +130,7 @@ class VerifyView(GenericAPIView):
         )
 
 
+@extend_schema(tags=["Users and Auth Management API"], summary="Log In", operation_id="3_login_user")
 class LoginView(GenericAPIView):
     queryset: "QuerySet[UserModel]" = CustomUser.objects.filter(is_verified=True, is_active=True)
     serializer_class: Type[LoginSerializer] = LoginSerializer
@@ -151,6 +155,8 @@ class LoginView(GenericAPIView):
         )
 
 
+@extend_schema(tags=["Users and Auth Management API"], summary="Get Request User",
+               operation_id="4_get_request_user")
 class UserMeView(RetrieveAPIView):
     queryset: "QuerySet[CustomUser]" = CustomUser.objects.filter(is_active=True, is_verified=True)
     serializer_class: Type[UsersMeSerializer] = UsersMeSerializer

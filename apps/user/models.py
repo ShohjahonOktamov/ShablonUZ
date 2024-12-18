@@ -61,7 +61,7 @@ class CustomUser(AbstractBaseUser):
 
     @property
     def full_name(self) -> str:
-        return f"{self.first_name} {self.last_name}"
+        return f"{self.first_name}" + (f" {self.last_name}" if self.last_name else "")
 
     def __str__(self) -> str:
         return str(self.phone_number)

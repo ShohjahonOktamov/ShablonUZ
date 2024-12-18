@@ -86,6 +86,21 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "API documentation for ShablonUZ Backend",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "SORT_OPERATIONS": False,
+    "TAGS": [
+        {
+            "name": "Users and Auth Management API",
+            "description": "API for Users and Auth Management"
+        },
+        {
+            "name": "Images Management API",
+            "description": "API for Images Management"
+        },
+        {
+            "name": "Templates Management API",
+            "description": "API Templates for  Management"
+        }
+    ]
 }
 
 # Application definition
@@ -109,10 +124,30 @@ EXTERNAL_APPS: list[str] = [
 
 LOCAL_APPS: list[str] = [
     "user.apps.UserConfig",
-    "template.apps.TemplateConfig"
+    "template.apps.TemplateConfig",
+    "image.apps.ImageConfig"
 ]
 
-INSTALLED_APPS: list[str] = DJANGO_APPS + EXTERNAL_APPS + LOCAL_APPS
+INSTALLED_APPS: list[str] = ["jazzmin"] + DJANGO_APPS + EXTERNAL_APPS + LOCAL_APPS
+
+# Jazzmin
+
+JAZZMIN_SETTINGS: dict[str, str | bool] = {
+    "welcome_sign": "Welcome to Shablon UZ Administration",
+    "show_ui_builder": True,
+}
+
+JAZZMIN_UI_TWEAKS: dict[str, str | bool] = {
+    "accent": "accent-teal",
+    "button_classes": {
+        "primary": "btn-primary",
+        "secondary": "btn-secondary",
+        "info": "btn-info",
+        "warning": "btn-warning",
+        "danger": "btn-danger",
+        "success": "btn-success",
+    },
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

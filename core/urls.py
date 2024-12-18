@@ -25,6 +25,7 @@ urlpatterns = [
     path("api/", include([
         path("users/", include("user.urls")),
         path("templates/", include("template.urls")),
+        path("images/", include("image.urls")),
         path('schema/', SpectacularAPIView.as_view(), name='schema'),
         path('swagger/', SpectacularSwaggerView.as_view(), name='swagger-ui'),
         path('redoc/', SpectacularRedocView.as_view(), name='redoc')

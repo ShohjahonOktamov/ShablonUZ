@@ -5,7 +5,41 @@ from rest_framework.serializers import ModelSerializer
 from .models import Template
 
 
-class TemplateSerializer(ModelSerializer):
+class UpdateTemplateSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
-        fields: tuple[str] = "name", "description", "price", "preview", "owner", "type", "created_at"
+        fields: tuple[
+            str] = "id", "name", "description", "price", "image", "owner", "type", "status", "created_at", "updated_at"
+        read_only_fields: tuple[str] = "id", "owner", "status", "created_at", "updated_at"
+
+
+class CreateTemplateSerializer(ModelSerializer):
+    class Meta:
+        model: Type[Template] = Template
+        fields: tuple[str] = "id", "name", "description", "price", "image", "owner", "type", "status", "created_at"
+        read_only_fields: tuple[str] = "id", "owner", "status", "created_at"
+
+    def create(self, validated_data: dict[str, str | int]) -> dict[str, str | int]:
+        validated_data["owner"]: str = self.context.get("request").user
+
+        return super().create(validated_data=validated_data)
+
+
+class ListTemplateSerializer(ModelSerializer):
+    class Meta:
+        model: Type[Template] = Template
+        fields: tuple[str] = "name", "description", "price", "image", "owner", "type", "created_at"
+
+
+class GetTemplateSerializer(ModelSerializer):
+    class Meta:
+        model: Type[Template] = Template
+        fields: tuple[str] = "name", "description", "price", "image", "owner", "type", "created_at"
+
+
+class DeleteTemplateSerializer(ModelSerializer):
+    class Meta:
+        model: Type[Template] = Template
+
+# class UploadTemplateImageSerializer(Serializer):
+#     image = ImageField(max_length=255)

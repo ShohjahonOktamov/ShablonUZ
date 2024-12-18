@@ -1,7 +1,11 @@
 from django.urls import path
 
-from .views import ListTemplateView
+from .views import UpdateTemplateView, CreateTemplateView, ListTemplatesView, GetTemplateView, DeleteTemplateView
 
 urlpatterns = [
-    path("list/", ListTemplateView.as_view())
+    path("update/<int:pk>/", UpdateTemplateView.as_view()),
+    path("create/", CreateTemplateView.as_view()),
+    path("", ListTemplatesView.as_view()),
+    path("<int:pk>/", GetTemplateView.as_view()),
+    path("delete/<int:pk>/", DeleteTemplateView.as_view())
 ]

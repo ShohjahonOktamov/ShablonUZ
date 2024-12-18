@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING, Type
 
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema_view
 from rest_framework.generics import UpdateAPIView, CreateAPIView, ListAPIView, RetrieveAPIView, DestroyAPIView
 from rest_framework.permissions import IsAuthenticated
 
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
 #
 #         image: Image =
 
-@extend_schema(tags=["Templates Management API"], summary="Update Template", operation_id="1_update_template")
+@extend_schema_view(tags=["Templates Management API"], summary="Update Template", operation_id="1_update_template")
 class UpdateTemplateView(UpdateAPIView):
     queryset: "QuerySet[Template]" = Template.objects.filter(type__is_active=True, status="approved")
     serializer_class: Type[UpdateTemplateSerializer] = UpdateTemplateSerializer
@@ -38,25 +38,25 @@ class UpdateTemplateView(UpdateAPIView):
         return ["OPTIONS", "PATCH"]
 
 
-@extend_schema(tags=["Templates Management API"], summary="Create Template", operation_id="3_create_template")
+@extend_schema_view(tags=["Templates Management API"], summary="Create Template", operation_id="3_create_template")
 class CreateTemplateView(CreateAPIView):
     serializer_class: Type[CreateTemplateSerializer] = CreateTemplateSerializer
     permission_classes: tuple[Type[IsAuthenticated]] = IsAuthenticated,
 
 
-@extend_schema(tags=["Templates Management API"], summary="List all Templates", operation_id="4_list_templates")
+@extend_schema_view(tags=["Templates Management API"], summary="List all Templates", operation_id="4_list_templates")
 class ListTemplatesView(ListAPIView):
     queryset: "QuerySet[Template]" = Template.objects.filter(type__is_active=True, status="approved")
     serializer_class: Type[ListTemplateSerializer] = ListTemplateSerializer
 
 
-@extend_schema(tags=["Templates Management API"], summary="Get Template by pk", operation_id="5_get_template")
+@extend_schema_view(tags=["Templates Management API"], summary="Get Template by pk", operation_id="5_get_template")
 class GetTemplateView(RetrieveAPIView):
     queryset: "QuerySet[Template]" = Template.objects.filter(type__is_active=True, status="approved")
     serializer_class: Type[GetTemplateSerializer] = GetTemplateSerializer
 
 
-@extend_schema(tags=["Templates Management API"], summary="Delete Template", operation_id="6_delete_template")
+@extend_schema_view(tags=["Templates Management API"], summary="Delete Template", operation_id="6_delete_template")
 class DeleteTemplateView(DestroyAPIView):
     queryset: "QuerySet[Template]" = Template.objects.filter(type__is_active=True)
     serializer_class: Type[DeleteTemplateSerializer] = DeleteTemplateSerializer

@@ -98,7 +98,7 @@ SPECTACULAR_SETTINGS = {
         },
         {
             "name": "Templates Management API",
-            "description": "API Templates for  Management"
+            "description": "API for Templates Management"
         }
     ]
 }

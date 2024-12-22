@@ -61,8 +61,18 @@ class GetTemplateView(RetrieveAPIView):
     serializer_class: Type[GetTemplateSerializer] = GetTemplateSerializer
 
 
+@extend_schema_view(get=extend_schema(tags=["Templates Management API"], summary="List current User's Templates",
+                                      operation_id="6_list_my_templates"))
+class ListMyTemplatesView(ListAPIView):
+    serializer_class: Type[ListTemplateSerializer] = ListTemplateSerializer
+    permission_classes: tuple[Type[IsAuthenticated]] = IsAuthenticated,
+
+    def get_queryset(self) -> "QuerySet[Template]":
+        return Template.objects.filter(owner=self.request.user)
+
+
 @extend_schema_view(delete=extend_schema(tags=["Templates Management API"], summary="Delete Template",
-                                         operation_id="6_delete_template"))
+                                         operation_id="7_delete_template"))
 class DeleteTemplateView(DestroyAPIView):
     queryset: "QuerySet[Template]" = Template.objects.filter(type__is_active=True)
     serializer_class: Type[DeleteTemplateSerializer] = DeleteTemplateSerializer

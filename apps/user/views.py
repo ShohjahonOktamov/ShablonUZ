@@ -30,7 +30,7 @@ class MyAuthenticationScheme(OpenApiAuthenticationExtension):
             "type": "http",
             "scheme": "bearer",
             "bearerFormat": "JWT",
-            "description": "Value should be formatted as: `Bearer <access_token>`",
+            "description": "Value should be formatted as: `Bearer ${access_token}`",
         }
 
 

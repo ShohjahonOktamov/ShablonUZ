@@ -1,6 +1,6 @@
 from django.db.models import (
     Model,
-    CharField, TextField, BooleanField, PositiveSmallIntegerField, DateTimeField,
+    CharField, TextField, BooleanField, FloatField, DateTimeField,
     ForeignKey, OneToOneField, DO_NOTHING, CASCADE
 )
 
@@ -40,7 +40,7 @@ class Template(Model):
     owner = ForeignKey(to=CustomUser, verbose_name="Owner", on_delete=CASCADE)
     name = CharField(max_length=64, verbose_name="Name")
     description = TextField(verbose_name="Description")
-    price = PositiveSmallIntegerField(verbose_name="Price")
+    price = FloatField(verbose_name="Price")
     image = OneToOneField(to=Image, on_delete=CASCADE, related_name="template", verbose_name="Image",
                           null=True)
     status = CharField(max_length=8, choices=STATUS_CHOICES, default="pending")

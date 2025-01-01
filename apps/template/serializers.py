@@ -28,13 +28,13 @@ class CreateTemplateSerializer(ModelSerializer):
 class ListTemplateSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
-        fields: tuple[str] = "name", "description", "price", "image", "owner", "type", "created_at"
+        fields: tuple[str] = "id", "name", "description", "price", "image", "owner", "type", "created_at"
 
 
 class GetTemplateSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
-        fields: tuple[str] = "name", "description", "price", "image", "owner", "type", "created_at"
+        fields: tuple[str] = "id", "name", "description", "price", "image", "owner", "type", "created_at"
 
 
 class DeleteTemplateSerializer(ModelSerializer):

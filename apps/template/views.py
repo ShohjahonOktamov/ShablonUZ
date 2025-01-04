@@ -6,7 +6,7 @@ from rest_framework.permissions import IsAuthenticated
 
 from .models import Template
 from .permissions import IsOwner
-from .serializers import UpdateTemplateSerializer, CreateTemplateSerializer, ListTemplateSerializer, \
+from .serializers import UpdateTemplateSerializer, CreateTemplateSerializer, ListTemplatesSerializer, ListMyTemplatesSerializer,\
     GetTemplateSerializer, \
     DeleteTemplateSerializer
 
@@ -51,7 +51,7 @@ class CreateTemplateView(CreateAPIView):
     get=extend_schema(tags=["Templates Management API"], summary="List all Templates", operation_id="4_list_templates"))
 class ListTemplatesView(ListAPIView):
     queryset: "QuerySet[Template]" = Template.objects.filter(type__is_active=True, status="approved")
-    serializer_class: Type[ListTemplateSerializer] = ListTemplateSerializer
+    serializer_class: Type[ListTemplatesSerializer] = ListTemplatesSerializer
 
 
 @extend_schema_view(
@@ -64,7 +64,7 @@ class GetTemplateView(RetrieveAPIView):
 @extend_schema_view(get=extend_schema(tags=["Templates Management API"], summary="List current User's Templates",
                                       operation_id="6_list_my_templates"))
 class ListMyTemplatesView(ListAPIView):
-    serializer_class: Type[ListTemplateSerializer] = ListTemplateSerializer
+    serializer_class: Type[ListMyTemplatesSerializer] = ListMyTemplatesSerializer
     permission_classes: tuple[Type[IsAuthenticated]] = IsAuthenticated,
 
     def get_queryset(self) -> "QuerySet[Template]":

@@ -25,10 +25,16 @@ class CreateTemplateSerializer(ModelSerializer):
         return super().create(validated_data=validated_data)
 
 
-class ListTemplateSerializer(ModelSerializer):
+class ListTemplatesSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
-        fields: tuple[str] = "id", "name", "description", "price", "image", "owner", "type", "created_at"
+        fields: tuple[str] = "id", "name", "description", "price", "image", "owner", "type", "link", "created_at"
+
+
+class ListMyTemplatesSerializer(ModelSerializer):
+    class Meta:
+        model: Type[Template] = Template
+        fields: tuple[str] = "id", "name", "description", "price", "image", "owner", "type", "status", "created_at"
 
 
 class GetTemplateSerializer(ModelSerializer):

@@ -52,7 +52,8 @@ class Template(Model):
                        validators=[validate_template_price_not_nan, MinValueValidator(limit_value=0.0)])
     image = OneToOneField(to=Image, on_delete=CASCADE, related_name="template", verbose_name="Image",
                           null=True)
-    status = CharField(max_length=8, choices=STATUS_CHOICES, default="pending")
+    link = CharField(max_length=512, verbose_name="Link", null=True)
+    status = CharField(max_length=8, choices=STATUS_CHOICES, default="pending", verbose_name="Status")
     created_at = DateTimeField(auto_now_add=True, verbose_name="Creation Time")
     updated_at = DateTimeField(auto_now=True, verbose_name="Last Update Time")
 

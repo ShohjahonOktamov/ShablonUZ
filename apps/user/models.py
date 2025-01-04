@@ -37,10 +37,9 @@ class CustomUser(AbstractBaseUser):
     first_name = CharField(max_length=30, null=True, verbose_name="First Name")
     last_name = CharField(max_length=30, null=True, verbose_name="Last Name")
     phone_number = PhoneNumberField(region="UZ", verbose_name="Phone Number")
-    # password = CharField(max_length=128, validators=[validate_password], verbose_name="Password")
+    payme = CharField(max_length=32, verbose_name="PayMe Card Number", null=True)
     is_active = BooleanField(default=False, verbose_name="Is Active")
     is_verified = BooleanField(default=False, verbose_name="Is Verified")
-    # is_complete = BooleanField(default=False, verbose_name="Is Completed")
     created_at = DateField(auto_now_add=True, verbose_name="Created At")
     updated_at = DateField(auto_now=True, verbose_name="Updated At")
 

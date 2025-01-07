@@ -12,7 +12,8 @@ from rest_framework.status import HTTP_409_CONFLICT, HTTP_500_INTERNAL_SERVER_ER
 from .backends import CustomJWTAuthentication
 from .exceptions import OTPException
 from .models import CustomUser
-from .serializers import SignUpSerializer, VerifyCodeRequestSerializer, LoginSerializer, UsersMeSerializer
+from .serializers import SignUpSerializer, VerifyCodeRequestSerializer, LoginSerializer, UsersMeSerializer, \
+    GetUserSerializer
 from .services import OTPService, UserService
 from .utils import send_sms
 
@@ -164,3 +165,10 @@ class UserMeView(RetrieveAPIView):
 
     def get_object(self) -> CustomUser:
         return self.request.user
+
+
+@extend_schema_view(get=extend_schema(tags=["Users and Auth Management API"], summary="Get User by pk",
+                                      operation_id="5_get_user"))
+class GetUserView(RetrieveAPIView):
+    queryset: "QuerySet[CustomUser]" = CustomUser.objects.filter(is_active=True, is_verified=True)
+    serializer_class: Type[GetUserSerializer] = GetUserSerializer

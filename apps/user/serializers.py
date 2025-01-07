@@ -100,6 +100,11 @@ class UsersMeSerializer(ModelSerializer):
     class Meta:
         model: Type[CustomUser] = CustomUser
         fields: tuple[
-            str] = "id", "first_name", "last_name", "phone_number", "created_at", "updated_at"
+            str] = "id", "first_name", "last_name", "phone_number", "payme", "created_at", "updated_at"
 
-    
+
+class GetUserSerializer(ModelSerializer):
+    class Meta:
+        model: Type[CustomUser] = CustomUser
+        fields: tuple[
+            str] = "id", "first_name", "last_name", "phone_number", "payme", "created_at", "updated_at"

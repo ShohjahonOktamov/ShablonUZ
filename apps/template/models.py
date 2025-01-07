@@ -54,6 +54,7 @@ class Template(Model):
                           null=True)
     link = CharField(max_length=512, verbose_name="Link", null=True)
     status = CharField(max_length=8, choices=STATUS_CHOICES, default="pending", verbose_name="Status")
+    service = BooleanField(default=False, verbose_name="Is Service")
     created_at = DateTimeField(auto_now_add=True, verbose_name="Creation Time")
     updated_at = DateTimeField(auto_now=True, verbose_name="Last Update Time")
 

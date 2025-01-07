@@ -1,8 +1,9 @@
 from django.urls import path, include
 
-from .views import SignUpView, VerifyView, LoginView, UserMeView
+from .views import SignUpView, VerifyView, LoginView, UserMeView, GetUserView
 
 urlpatterns = [
+    path("<int:pk>/", GetUserView.as_view()),
     path("register/", include([
         path("", SignUpView.as_view()),
         path("verify/<str:otp_secret>/", VerifyView.as_view())]

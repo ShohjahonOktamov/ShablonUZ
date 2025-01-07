@@ -9,7 +9,7 @@ class UpdateTemplateSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
         fields: tuple[
-            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "status", "created_at", "updated_at"
+            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "status", "service", "created_at", "updated_at"
         read_only_fields: tuple[str] = "id", "owner", "status", "created_at", "updated_at"
 
 
@@ -17,7 +17,7 @@ class CreateTemplateSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
         fields: tuple[
-            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "status", "created_at"
+            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "status", "service", "created_at"
         read_only_fields: tuple[str] = "id", "owner", "status", "created_at"
 
     def create(self, validated_data: dict[str, str | int]) -> dict[str, str | int]:
@@ -29,21 +29,22 @@ class CreateTemplateSerializer(ModelSerializer):
 class ListTemplatesSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
-        fields: tuple[str] = "id", "name", "description", "price", "image", "owner", "type", "link", "created_at"
+        fields: tuple[
+            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "service", "created_at"
 
 
 class ListMyTemplatesSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
         fields: tuple[
-            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "status", "created_at"
+            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "status", "service", "created_at"
 
 
 class GetTemplateSerializer(ModelSerializer):
     class Meta:
         model: Type[Template] = Template
         fields: tuple[
-            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "status", "created_at"
+            str] = "id", "name", "description", "price", "image", "owner", "type", "link", "status", "service", "created_at"
 
 
 class DeleteTemplateSerializer(ModelSerializer):

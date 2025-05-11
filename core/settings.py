@@ -295,12 +295,12 @@ PHONENUMBER_DEFAULT_REGION: str = "UZ"
 
 # redis setup
 
-REDIS_HOST: str = config("REDIS_HOST", default="localhost", cast=str)
-REDIS_PORT: str = config("REDIS_PORT", default=6379, cast=int)
-REDIS_DB: str = config("REDIS_DB", default=0, cast=int)
+# REDIS_HOST: str = config("REDIS_HOST", default="localhost", cast=str)
+# REDIS_PORT: str = config("REDIS_PORT", default=6379, cast=int)
+# REDIS_DB: str = config("REDIS_DB", default=0, cast=int)
 
 # REDIS_URL: str = f"redis://{REDIS_HOST}:{REDIS_PORT}/{REDIS_DB}"
-REDIS_URL: str = "redis://default:bFgMhfsIMDT2xVvFIlX7I6sn36MKI22w@redis-19261.c55.eu-central-1-1.ec2.redns.redis-cloud.com:19261"
+REDIS_URL: str = config("REDIS_URL", default="", cast=str)
 
 CACHES: dict[str, dict[str, str | dict[str, str]]] = {
     "default": {
